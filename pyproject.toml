@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blog-to-pdf"
+version = "1.0.0"
+description = "Convert any blog or website into a clean, book-formatted PDF"
+readme = "README.md"
+authors = [
+  { name = "Siben", email = "your.email@example.com" },
+]
+license = { file = "LICENSE" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+keywords = ["pdf", "converter", "blog", "archive", "ebook", "web-scraping"]
+dependencies = [
+    "requests>=2.32.0",
+    "beautifulsoup4>=4.12.0",
+    "fpdf2>=2.7.0",
+    "PyPDF2>=3.0.0",
+    "lxml>=5.0.0",
+]
+requires-python = ">=3.9"
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/blog-to-pdf"
+"Bug Tracker" = "https://github.com/yourusername/blog-to-pdf/issues"
+
+[project.scripts]
+blog2pdf = "blog_to_pdf.cli:cli"
+blog2pdf-init = "blog_to_pdf.fonts_downloader:download_fonts"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["blog_to_pdf*"]
+
